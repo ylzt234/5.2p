@@ -1,0 +1,15 @@
+{
+  "name": "books-catalog-mvc",
+  "version": "1.0.0",
+  "description": "MVC-based Books Catalog API + Client",
+  "main": "app.js",
+  "dependencies": {
+    "express": "^4.18.2"
+  },
+  "scripts": {
+    "start": "node app.js"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

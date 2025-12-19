@@ -1,18 +1,27 @@
+require('dotenv').config(); // Load Environment Variables
 const express = require('express');
-const path = require('path');
-const booksRoutes = require('./routes/books.routes');
+const mongoose = require('mongoose');
+const cors = require('cors');
+const booksRoutes = require('./routes/books.routes'); // Existing Routes
 
+// Initialize Express App
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3000; // Port (Default: 3000)
 
-// Middleware
-app.use(express.json());
-app.use(express.static(path.join(__dirname, 'public'))); // Serve static files from public folder
+// Core Middleware (Missing Supplements)
+app.use(cors()); // Allow Cross-Origin Requests (Required for Frontend API Calls)
+app.use(express.json()); // Parse JSON Request Bodies (Receive Book Data Submitted by Frontend)
+app.use(express.static('public')); // Host Static Files (e.g., index.html)
 
-// Mount routes
-app.use(booksRoutes);
+// Route Registration (Retain Existing Logic)
+app.use('/api/books', booksRoutes); // Book API Route Prefix: /api/books
 
-// Start server
+// Connect to MongoDB Database (Critical Missing Part)
+mongoose.connect(process.env.MONGODB_URI)
+  .then(() => console.log('✅ MongoDB database connected successfully'))
+  .catch(err => console.error('❌ MongoDB connection failed:', err.message));
+
+// Start the Server
 app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
+  console.log(`🚀 Server running at http://localhost:${PORT}`);
 });

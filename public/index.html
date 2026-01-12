@@ -1,20 +1,93 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Books Catalog</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Books Catalog</title>
+    <style>
+        /* Minimal vanilla CSS (no frameworks) */
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        .book-item {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+            margin: 0.5rem 0;
+        }
+        .book-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .book-author {
+            color: #7f8c8d;
+            margin-top: 0.25rem;
+        }
+        .loading {
+            color: #3498db;
+        }
+        .error {
+            color: #e74c3c;
+        }
+    </style>
 </head>
 <body>
-  <div class="container">
     <h1>Books Catalog</h1>
-    <div id="books-list" class="books-list">
-      <!-- Books will be rendered here dynamically -->
-      <p class="loading">Loading books...</p>
-    </div>
-  </div>
+    <div id="loading" class="loading">Loading books...</div>
+    <div id="error" class="error" style="display: none;"></div>
+    <div id="books-list"></div>
 
-  <script src="script.js"></script>
+    <script>
+        /**
+         * Client-side JavaScript
+         * Fetches books from API on page load and renders them
+         * Vanilla JS (no frameworks/libraries)
+         */
+        document.addEventListener('DOMContentLoaded', async () => {
+            const loadingElement = document.getElementById('loading');
+            const errorElement = document.getElementById('error');
+            const booksListElement = document.getElementById('books-list');
+
+            try {
+                // Fetch books from the API endpoint
+                const response = await fetch('/api/books');
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! Status: ${response.status}`);
+                }
+
+                const books = await response.json();
+                
+                // Hide loading message
+                loadingElement.style.display = 'none';
+
+                // Render books (title + author as required)
+                if (books.length === 0) {
+                    booksListElement.innerHTML = '<p>No books found.</p>';
+                    return;
+                }
+
+                books.forEach(book => {
+                    const bookItem = document.createElement('div');
+                    bookItem.className = 'book-item';
+                    bookItem.innerHTML = `
+                        <div class="book-title">${book.title}</div>
+                        <div class="book-author">By ${book.author}</div>
+                    `;
+                    booksListElement.appendChild(bookItem);
+                });
+
+            } catch (error) {
+                // Show error message
+                loadingElement.style.display = 'none';
+                errorElement.style.display = 'block';
+                errorElement.textContent = `Failed to load books: ${error.message}`;
+                console.error('Error fetching books:', error);
+            }
+        });
+    </script>
 </body>
 </html>

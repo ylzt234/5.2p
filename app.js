@@ -1,27 +1,26 @@
-require('dotenv').config(); // Load Environment Variables
+/**
+ * Main Express Application
+ * Sets up server, middleware, routes, and static files
+ * Follows MVC pattern as per week 5 prac
+ */
+
 const express = require('express');
-const mongoose = require('mongoose');
-const cors = require('cors');
-const booksRoutes = require('./routes/books.routes'); // Existing Routes
-
-// Initialize Express App
 const app = express();
-const PORT = process.env.PORT || 3000; // Port (Default: 3000)
+const bookRoutes = require('./routes/books.routes');
+const path = require('path');
 
-// Core Middleware (Missing Supplements)
-app.use(cors()); // Allow Cross-Origin Requests (Required for Frontend API Calls)
-app.use(express.json()); // Parse JSON Request Bodies (Receive Book Data Submitted by Frontend)
-app.use(express.static('public')); // Host Static Files (e.g., index.html)
+// Configure middleware
+app.use(express.json()); // Parse JSON request bodies
+app.use(express.static(path.join(__dirname, 'public'))); // Serve static files from /public
 
-// Route Registration (Retain Existing Logic)
-app.use('/api/books', booksRoutes); // Book API Route Prefix: /api/books
+// Mount API routes
+app.use('/api', bookRoutes); // All book routes are prefixed with /api
 
-// Connect to MongoDB Database (Critical Missing Part)
-mongoose.connect(process.env.MONGODB_URI)
-  .then(() => console.log('✅ MongoDB database connected successfully'))
-  .catch(err => console.error('❌ MongoDB connection failed:', err.message));
+// Define port (compatible with Codespaces dynamic port)
+const PORT = process.env.PORT || 3000;
 
-// Start the Server
+// Start server
 app.listen(PORT, () => {
-  console.log(`🚀 Server running at http://localhost:${PORT}`);
+  console.log(`Server running on port ${PORT}`);
+  console.log(`Access the app at: http://localhost:${PORT}`);
 });

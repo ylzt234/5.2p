@@ -1,22 +1,16 @@
 {
   "name": "books-catalog-mvc",
   "version": "1.0.0",
-  "description": "MVC-based Books Catalog API + Client",
+  "description": "Minimal read-only Books Catalog API using MVC pattern (Node.js + Express)",
   "main": "app.js",
   "scripts": {
     "start": "node app.js",
     "dev": "nodemon app.js"
   },
   "dependencies": {
-    "cors": "^2.8.5",
-    "dotenv": "^16.6.1",
-    "express": "^4.22.1",
-    "mongoose": "^8.20.4"
+    "express": "^4.18.2"
   },
   "devDependencies": {
-    "nodemon": "^3.1.11"
-  },
-  "engines": {
-    "node": ">=14.0.0"
+    "nodemon": "^3.0.2"
   }
 }

@@ -1,36 +1,72 @@
-const Book = require('../models/Book'); // Import the Book Model
+/**
+ * Book Service
+ * In-memory data storage and business logic for book operations
+ * Read-only operations (getAll, getById) as per requirements
+ */
 
-// 1. Get All Books (Query from Database, Replace Original Array)
-const getAllBooks = async () => {
-  return await Book.find(); // Mongoose Query for All Books
+// Exact book data as specified in the requirements
+const books = [
+  {
+    id: "b1",
+    title: "The Three-Body Problem",
+    author: "Liu Cixin",
+    year: 2008,
+    genre: "Science Fiction",
+    summary: "The Three-Body Problem is the first novel in the Remembrance of Earth's Past trilogy. The series portrays a fictional past, present, and future wherein Earth encounters an alien civilization from a nearby system of three Sun-like stars orbiting one another, a representative example of the three-body problem in orbital mechanics."
+  },
+  {
+    id: "b2",
+    title: "Jane Eyre",
+    author: "Charlotte Brontë",
+    year: 1847,
+    genre: "Classic",
+    summary: "An orphaned governess confronts class, morality, and love at Thornfield Hall, uncovering Mr. Rochester’s secret and forging her own independence."
+  },
+  {
+    id: "b3",
+    title: "Pride and Prejudice",
+    author: "Jane Austen",
+    year: 1813,
+    genre: "Classic",
+    summary: "Elizabeth Bennet and Mr. Darcy navigate pride, misjudgement, and social expectations in a sharp study of manners and marriage."
+  },
+  {
+    id: "b4",
+    title: "The English Patient",
+    author: "Michael Ondaatje",
+    year: 1992,
+    genre: "Historical Fiction",
+    summary: "In a ruined Italian villa at the end of WWII, four strangers with intersecting pasts confront memory, identity, and loss."
+  },
+  {
+    id: "b5",
+    title: "Small Gods",
+    author: "Terry Pratchett",
+    year: 1992,
+    genre: "Fantasy",
+    summary: "In Omnia, the god Om returns as a tortoise, and novice Brutha must confront dogma, empire, and the nature of belief. The Discworld is flat and is orbited by its sun, but Omnian doctrine says that the world is round and orbits the sun."
+  }
+];
+
+/**
+ * Get all books from the in-memory array
+ * @returns {Array} Array of all book objects
+ */
+const getAllBooks = () => {
+  return [...books]; // Return copy to prevent direct mutation of original data
 };
 
-// 2. Get a Single Book by ID
-const getBookById = async (id) => {
-  return await Book.findById(id); // Mongoose Query by ID
+/**
+ * Get a single book by its ID
+ * @param {string} id - The ID of the book to retrieve
+ * @returns {Object|null} Book object if found, null otherwise
+ */
+const getBookById = (id) => {
+  return books.find(book => book.id === id) || null;
 };
 
-// 3. Add a New Book
-const addBook = async (bookData) => {
-  const newBook = new Book(bookData); // Create a Model Instance
-  return await newBook.save(); // Save to Database
-};
-
-// 4. Update a Book
-const updateBook = async (id, bookData) => {
-  // Update by ID and Return Updated Data
-  return await Book.findByIdAndUpdate(id, bookData, { new: true, runValidators: true });
-};
-
-// 5. Delete a Book
-const deleteBook = async (id) => {
-  return await Book.findByIdAndDelete(id); // Delete by ID
-};
-
+// Export service functions for controller usage
 module.exports = {
   getAllBooks,
-  getBookById,
-  addBook,
-  updateBook,
-  deleteBook
+  getBookById
 };
